@@ -4,6 +4,8 @@ extends CanvasLayer
 
 @export var level_title: String = "Tầng 1"
 @export var hint_text: String = "WASD/mũi tên: đi  ·  Space/chuột trái: chém  ·  1 2 3 4: chiêu"
+## Ban nhac nen cua man: "dungeon" (hang thuong) hoac "boss" (man cuoi).
+@export var music_track: String = "dungeon"
 
 @onready var bar: Node2D = $Root/HpBar
 @onready var hp_label: Label = $Root/HpLabel
@@ -21,6 +23,7 @@ func _ready() -> void:
 	game_over.visible = false
 	_on_hp_changed(GameState.player_hp, GameState.max_hp)
 	_on_kills_changed(GameState.kills)
+	Music.play(music_track)
 
 
 func _on_hp_changed(hp: int, max_hp: int) -> void:

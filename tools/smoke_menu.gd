@@ -12,9 +12,13 @@ func _ready() -> void:
 	for child in panel.get_children():
 		names.append(child.name)
 	print("SMOKE_MENU buttons=", names)
-	if names != ["StartButton", "HelpButton", "QuitButton"]:
+	if names != ["ContinueButton", "StartButton", "HelpButton", "QuitButton"]:
 		ok = false
 		print("SMOKE_MENU_FAIL button order: ", names)
+	# Khong co file luu -> nut "Tiep tuc" phai an.
+	if (menu.get_node("Panel/ContinueButton") as Button).visible:
+		ok = false
+		print("SMOKE_MENU_FAIL ContinueButton hien khi khong co file luu")
 
 	var help_root: Control = menu.get_node("Help")
 	if help_root.visible:

@@ -9,6 +9,8 @@ extends CharacterBody2D
 @export var dash_interval: float = 3.2
 @export var dash_speed: float = 300.0
 @export var dash_time: float = 0.32
+## Thoi gian "lay da" truoc khi lao (bao truoc cho nguoi choi ne).
+@export var windup_time: float = 0.3
 @export var volley_interval: float = 2.6
 @export var projectile_scene: PackedScene = preload("res://scenes/EnemyProjectile.tscn")
 
@@ -27,6 +29,9 @@ var _dash_dir: Vector2 = Vector2.ZERO
 var _volley_timer: float = 0.0
 var _base_scale: Vector2 = Vector2.ONE
 var _intro: float = 1.2
+var _windup: float = 0.0
+var _windup_dir: Vector2 = Vector2.ZERO
+var _breath: float = 0.0
 
 
 func _ready() -> void:
@@ -76,11 +81,28 @@ func _physics_process(delta: float) -> void:
 		move_and_slide()
 		return
 
+	# Lay da truoc khi lao: dung yen, nhap nhay do, phong to dan.
+	if _windup > 0.0:
+		_windup -= delta
+		velocity = Vector2.ZERO
+		var blink: bool = fmod(_windup, 0.16) < 0.08
+		sprite.modulate = Color(2.0, 0.9, 0.9) if blink else Color.WHITE
+		var k: float = clampf(1.0 - _windup / maxf(windup_time, 0.01), 0.0, 1.0)
+		sprite.scale = _base_scale * (1.0 + 0.14 * k)
+		move_and_slide()
+		if _windup <= 0.0:
+			sprite.modulate = Color.WHITE
+			sprite.scale = _base_scale
+			_dashing = dash_time
+			_dash_dir = _windup_dir
+			Sfx.play("slash")
+		return
+
 	if _dash_timer <= 0.0 and to_player.length() < aggro_range and to_player.length() > 48.0:
 		_dash_timer = dash_interval
-		_dashing = dash_time
-		_dash_dir = to_player.normalized()
-		Sfx.play("slash")
+		_windup = windup_time
+		_windup_dir = to_player.normalized()
+		return
 
 	if _volley_timer <= 0.0 and to_player.length() < aggro_range:
 		_volley_timer = volley_interval
@@ -101,6 +123,10 @@ func _physics_process(delta: float) -> void:
 	velocity = dir * speed
 	if absf(dir.x) > 0.01:
 		sprite.flip_h = dir.x < 0.0
+	# Tho nhe (phong to/thu nho) cho boss "song dong".
+	_breath += delta
+	if dir != Vector2.ZERO:
+		sprite.scale = _base_scale * (1.0 + 0.035 * sin(_breath * 4.0))
 	move_and_slide()
 
 

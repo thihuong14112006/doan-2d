@@ -7,6 +7,7 @@ Các tài nguyên tải về được lưu trong `assets/store/`. Tất cả đ�
 | Top-Down Prototype Character | Snoblin | CC0 1.0 | https://store.godotengine.org/asset/snoblin/top-down-prototype-character/ | Sprite nhân vật top-down (lưu sẵn trong `assets/store/snoblin_topdown/`) |
 | Free Pixel Effects | cs5475 | CC0 1.0 | https://store.godotengine.org/asset/cs5475/free-pixel-effects/ | VFX: hit spark, chém, nổ, phép (fire/holy/arcane) |
 | Free Pixel Loops | cs5475 | CC0 1.0 | https://store.godotengine.org/asset/cs5475/free-pixel-loops/ | VFX vòng lặp: hào quang (aura), lửa (flame) cho chiêu 1/2/4 và đạn lửa |
+| Super 16-Bit Sounds | Dylann Taylor | CC0 1.0 | https://store.godotengine.org/asset/dylann-taylor/super-16-bit-sounds/ | Nhạc nền: `dungeon.ogg` (Dark Fanfare loop), `boss.ogg` (Sprite Sprint loop) |
 | Top-Down Prototype Character (animation) | Snoblin | CC0 1.0 | https://store.godotengine.org/asset/snoblin/top-down-prototype-character/ | Animation nhân vật: idle/walk/hurt/death × 3 hướng, sprite 16×16 |
 
 ## Ghi chú

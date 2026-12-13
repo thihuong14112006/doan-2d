@@ -98,6 +98,14 @@ monster_type = "slime_red"
 position = Vector2(460, 560)
 monster_type = "slime_green"
 
+[node name="Grunt1" parent="Monsters" instance=ExtResource("3_monster")]
+position = Vector2(420, 250)
+monster_type = "grunt"
+
+[node name="Grunt2" parent="Monsters" instance=ExtResource("3_monster")]
+position = Vector2(880, 360)
+monster_type = "grunt_brute"
+
 [node name="StairsDown" parent="." instance=ExtResource("4_stairs")]
 position = Vector2(876, 556)
 target_scene = "res://scenes/Level3.tscn"

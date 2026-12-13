@@ -49,11 +49,17 @@ layout_mode = 1
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -160.0
-offset_top = 300.0
+offset_top = 272.0
 offset_right = 160.0
-offset_bottom = 530.0
+offset_bottom = 556.0
 grow_horizontal = 2
-theme_override_constants/separation = 18
+theme_override_constants/separation = 16
+
+[node name="ContinueButton" type="Button" parent="Panel"]
+custom_minimum_size = Vector2(320, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Tiếp tục"
 
 [node name="StartButton" type="Button" parent="Panel"]
 custom_minimum_size = Vector2(320, 64)
@@ -149,7 +155,7 @@ TẤN CÔNG VÀ CHIÊU
 QUA MÀN
     Bước vào cầu thang ở góc phòng để sang tầng kế tiếp.
     Tầng 1  →  Tầng 2  →  Hang ổ Quỷ Vương (boss cuối).
-    Hạ Quỷ Vương để dành CHIẾN THẮNG."
+    Esc: tạm dừng / lưu game  ·  Hạ Quỷ Vương để thắng."
 
 [node name="CloseButton" type="Button" parent="Help/Box/Margin/VBox"]
 custom_minimum_size = Vector2(220, 48)
