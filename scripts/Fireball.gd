@@ -13,6 +13,8 @@ var direction: Vector2 = Vector2.RIGHT
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
 	rotation = direction.angle()
+	if has_node("Trail"):
+		$Trail.play()
 
 
 func _physics_process(delta: float) -> void:

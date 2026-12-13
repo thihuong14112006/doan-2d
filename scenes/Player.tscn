@@ -1,7 +1,7 @@
 [gd_scene load_steps=4 format=3]
 
 [ext_resource type="Script" path="res://scripts/Player.gd" id="1_player"]
-[ext_resource type="Texture2D" path="res://assets/tiny_dungeon/Tiles/tile_0088.png" id="2_sprite"]
+[ext_resource type="SpriteFrames" path="res://assets/store/snoblin_topdown/anim/hero.tres" id="2_anim"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_feet"]
 size = Vector2(10, 8)
@@ -10,9 +10,11 @@ size = Vector2(10, 8)
 motion_mode = 1
 script = ExtResource("1_player")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
-texture = ExtResource("2_sprite")
+[node name="Sprite2D" type="AnimatedSprite2D" parent="."]
 texture_filter = 1
+sprite_frames = ExtResource("2_anim")
+animation = &"idle_down"
+autoplay = "idle_down"
 offset = Vector2(0, -4)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]

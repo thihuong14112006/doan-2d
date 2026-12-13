@@ -6,6 +6,8 @@ Các tài nguyên tải về được lưu trong `assets/store/`. Tất cả đ�
 |---|---|---|---|---|
 | Top-Down Prototype Character | Snoblin | CC0 1.0 | https://store.godotengine.org/asset/snoblin/top-down-prototype-character/ | Sprite nhân vật top-down (lưu sẵn trong `assets/store/snoblin_topdown/`) |
 | Free Pixel Effects | cs5475 | CC0 1.0 | https://store.godotengine.org/asset/cs5475/free-pixel-effects/ | VFX: hit spark, chém, nổ, phép (fire/holy/arcane) |
+| Free Pixel Loops | cs5475 | CC0 1.0 | https://store.godotengine.org/asset/cs5475/free-pixel-loops/ | VFX vòng lặp: hào quang (aura), lửa (flame) cho chiêu 1/2/4 và đạn lửa |
+| Top-Down Prototype Character (animation) | Snoblin | CC0 1.0 | https://store.godotengine.org/asset/snoblin/top-down-prototype-character/ | Animation nhân vật: idle/walk/hurt/death × 3 hướng, sprite 16×16 |
 
 ## Ghi chú
 - `assets/store/free_pixel_effects/` giữ nguyên cấu trúc gốc (`.png` + `.json` + `.tres` SpriteFrames). Đường dẫn texture trong `.tres` đã đổi sang `res://...` tuyệt đối để nạp ổn định.

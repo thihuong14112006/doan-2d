@@ -1,6 +1,7 @@
 extends CharacterBody2D
 ## Nguoi choi: di chuyen WASD/mui ten, chem quai bang Space hoac chuot trai.
-## 4 chieu: Q (Xoay Kiem), W (Luot Chem), E (Hoa Cau), R (Hoi Phuc).
+## 4 chieu: 1 (Xoay Kiem), 2 (Luot Chem), 3 (Hoa Cau), 4 (Hoi Phuc).
+## Animation lay tu pack "Top-Down Prototype Character" (idle/walk/hurt/death x 3 huong).
 
 @export var speed: float = 100.0
 @export var attack_damage: int = 25
@@ -9,6 +10,8 @@ extends CharacterBody2D
 @export var bob_amplitude: float = 1.0
 @export var bob_speed: float = 14.0
 @export var respawn_delay: float = 2.0
+## Thoi gian giu tu the "trung don" truoc khi quay lai idle/walk.
+@export var hurt_anim_time: float = 0.3
 
 const SLASH_SCENE := preload("res://scenes/Slash.tscn")
 const FIREBALL_SCENE := preload("res://scenes/Fireball.tscn")
@@ -16,8 +19,13 @@ const FIREBALL_SCENE := preload("res://scenes/Fireball.tscn")
 const FX_SPIN := "res://assets/store/free_pixel_effects/magic/magic-arcane-48.tres"
 const FX_HEAL := "res://assets/store/free_pixel_effects/magic/magic-holy-32.tres"
 const FX_DASH := "res://assets/store/free_pixel_effects/hit-sparks/hit-spark-white-32.tres"
+## Hieu ung vong lap (pack Free Pixel Loops, CC0) cho cac chieu.
+const LOOP_SPIN := "res://assets/store/free_pixel_loops/auras/aura-arcane-48.tres"
+const LOOP_HEAL := "res://assets/store/free_pixel_loops/auras/aura-gold-48.tres"
+const LOOP_DASH := "res://assets/store/free_pixel_loops/flames/flame-fire-32.tres"
 
-@onready var sprite: Sprite2D = $Sprite2D
+@onready var sprite: AnimatedSprite2D = $Sprite2D
+
 
 var facing: Vector2 = Vector2.DOWN
 ## Hoi chieu con lai cua 4 chieu (giay).
@@ -34,6 +42,8 @@ var _lunge: float = 0.0
 var _lunge_dir: Vector2 = Vector2.DOWN
 var _dead: bool = false
 var _respawn_left: float = 0.0
+var _hurt_left: float = 0.0
+var _anim_name: String = ""
 
 var _dash_time: float = 0.0
 var _dash_dir: Vector2 = Vector2.DOWN
@@ -80,6 +90,8 @@ func _physics_process(delta: float) -> void:
 		sprite.modulate.a = 1.0 if (blink or _invuln <= 0.0) else 0.35
 	if _attack_timer > 0.0:
 		_attack_timer = maxf(_attack_timer - delta, 0.0)
+	if _hurt_left > 0.0:
+		_hurt_left = maxf(_hurt_left - delta, 0.0)
 
 	# Luot (dash) uu tien tuyet doi trong luc dang luot.
 	if _dash_time > 0.0:
@@ -88,6 +100,7 @@ func _physics_process(delta: float) -> void:
 		move_and_slide()
 		_dash_damage_tick()
 		_update_sprite_offset(delta, true)
+		_update_anim(true)
 		if _dash_time <= 0.0:
 			_dash_hit.clear()
 		return
@@ -103,8 +116,7 @@ func _physics_process(delta: float) -> void:
 	var moving: bool = direction.length_squared() > 0.0
 	if moving:
 		facing = direction.normalized()
-	if absf(direction.x) > 0.01:
-		sprite.flip_h = direction.x < 0.0
+	_update_anim(moving)
 
 	if moving:
 		_step_timer -= delta
@@ -118,6 +130,33 @@ func _physics_process(delta: float) -> void:
 		_attack()
 
 	_update_sprite_offset(delta, moving)
+
+
+func _dir_name(dir: Vector2) -> String:
+	# Huong animation: trai/phai dung chung "side" (lat hinh khi di sang trai).
+	if absf(dir.x) > absf(dir.y):
+		return "side"
+	return "down" if dir.y >= 0.0 else "up"
+
+
+func _play_anim(anim: String) -> void:
+	if anim == _anim_name and sprite.is_playing():
+		return
+	_anim_name = anim
+	sprite.play(anim)
+
+
+func _update_anim(moving: bool) -> void:
+	var dir: String = _dir_name(facing)
+	if _hurt_left > 0.0:
+		_play_anim("hurt_" + dir)
+	elif moving:
+		_play_anim("walk_" + dir)
+	else:
+		_play_anim("idle_" + dir)
+	# Chi lat hinh voi huong nghieng (hinh ve dang quay sang phai).
+	if dir == "side":
+		sprite.flip_h = facing.x < 0.0
 
 
 func _update_sprite_offset(delta: float, moving: bool) -> void:
@@ -176,6 +215,7 @@ func _skill_spin(data: Dictionary) -> void:
 			if m.has_method("take_damage"):
 				m.call("take_damage", dmg, global_position)
 	_spawn_fx(FX_SPIN, global_position, 0.0, 1.0)
+	_spawn_loop(LOOP_SPIN, global_position, 1.0, 0.6)
 	Sfx.play("slash")
 
 
@@ -186,6 +226,7 @@ func _skill_dash(data: Dictionary) -> void:
 	_dash_hit.clear()
 	_invuln = maxf(_invuln, 0.25)
 	_spawn_fx(FX_DASH, global_position, facing.angle(), 1.0)
+	_spawn_loop(LOOP_DASH, global_position, 1.0, 0.35)
 	Sfx.play("slash")
 
 
@@ -214,6 +255,7 @@ func _skill_fireball(data: Dictionary) -> void:
 func _skill_heal(_data: Dictionary) -> void:
 	GameState.heal(40)
 	_spawn_fx(FX_HEAL, global_position + Vector2(0, -6), 0.0, 1.0)
+	_spawn_loop(LOOP_HEAL, global_position + Vector2(0, -2), 1.0, 0.9)
 	Sfx.play("start")
 
 
@@ -231,10 +273,27 @@ func _spawn_fx(frames_path: String, pos: Vector2, rot: float, scl: float) -> voi
 	fx.animation_finished.connect(fx.queue_free)
 
 
+## Hieu ung vong lap: chay lien tuc roi tu huy sau `duration` giay.
+func _spawn_loop(frames_path: String, pos: Vector2, scl: float, duration: float) -> void:
+	if not ResourceLoader.exists(frames_path):
+		return
+	var fx := AnimatedSprite2D.new()
+	fx.sprite_frames = load(frames_path)
+	fx.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	fx.scale = Vector2(scl, scl)
+	get_parent().add_child(fx)
+	fx.global_position = pos
+	fx.play()
+	await get_tree().create_timer(duration).timeout
+	if is_instance_valid(fx):
+		fx.queue_free()
+
+
 func take_damage(amount: int, _from_position: Vector2 = Vector2.INF) -> void:
 	if _dead or _invuln > 0.0:
 		return
 	_invuln = invuln_time
+	_hurt_left = hurt_anim_time
 	GameState.damage_player(amount)
 	Sfx.play("hurt")
 	if GameState.player_hp <= 0:
@@ -245,14 +304,19 @@ func _die() -> void:
 	_dead = true
 	_respawn_left = respawn_delay
 	velocity = Vector2.ZERO
-	sprite.modulate = Color(1, 1, 1, 0.35)
+	_hurt_left = 0.0
+	_play_anim("death_" + _dir_name(facing))
+	sprite.modulate = Color(1, 1, 1, 1)
 	Sfx.play("monster_die")
 
 
 func _respawn() -> void:
 	_dead = false
 	_invuln = invuln_time
+	_hurt_left = 0.0
+	_anim_name = ""
 	sprite.modulate = Color.WHITE
+	sprite.play("idle_down")
 	GameState.set_hp(GameState.max_hp)
 	for i: int in skill_cd.size():
 		skill_cd[i] = 0.0
