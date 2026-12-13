@@ -4,14 +4,14 @@ extends RefCounted
 
 const SKILLS: Array[Dictionary] = [
 	{
-		"id": "spin",
-		"name": "Xoáy Kiếm",
+		"id": "orb",
+		"name": "Quả Cầu Xanh",
 		"key": "1",
 		"icon": "res://assets/ui/skills/skill_1.png",
 		"cooldown": 4.0,
-		"damage": 40,
-		"effect": "spin",
-		"desc": "Xoáy kiếm gây sát thương quanh người và đẩy lùi quái.",
+		"damage": 30,
+		"effect": "orb",
+		"desc": "Bắn quả cầu năng lượng xanh bay xuyên qua tối đa 4 quái.",
 	},
 	{
 		"id": "dash",
@@ -24,14 +24,14 @@ const SKILLS: Array[Dictionary] = [
 		"desc": "Lướt nhanh theo hướng nhìn, bất tử và gây sát thương.",
 	},
 	{
-		"id": "fireball",
-		"name": "Hỏa Cầu",
+		"id": "knife",
+		"name": "Dao Ném",
 		"key": "3",
 		"icon": "res://assets/ui/skills/skill_3.png",
-		"cooldown": 6.0,
-		"damage": 50,
-		"effect": "fireball",
-		"desc": "Bắn một quả cầu lửa về phía trước.",
+		"cooldown": 5.0,
+		"damage": 45,
+		"effect": "knife",
+		"desc": "Ném con dao bay xoay tới, trúng mục tiêu đầu tiên thì biến mất.",
 	},
 	{
 		"id": "heal",

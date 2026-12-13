@@ -71,6 +71,30 @@ func _ready() -> void:
 		ok = false
 		print("SMOKE_FAIL skill labels ", labels)
 
+	# Ten chieu: 1 = Qua Cau Xanh, 3 = Dao Nem.
+	var names: Array[String] = []
+	for s in SkillDB.SKILLS:
+		names.append(str(s["name"]))
+	if names[0] != "Quả Cầu Xanh" or names[2] != "Dao Ném":
+		ok = false
+		print("SMOKE_FAIL ten chieu ", names)
+
+	# Chieu 1 sinh ra Orb, chieu 3 sinh ra Knife.
+	var has_orb: bool = false
+	var has_knife: bool = false
+	for c in main.get_children():
+		if str(c.name).begins_with("Orb"):
+			has_orb = true
+		elif str(c.name).begins_with("Knife"):
+			has_knife = true
+	if not has_orb:
+		ok = false
+		print("SMOKE_FAIL chieu 1 khong sinh ra Orb")
+	if not has_knife:
+		ok = false
+		print("SMOKE_FAIL chieu 3 khong sinh ra Knife")
+	print("SMOKE projectiles orb=", has_orb, " knife=", has_knife, " names=", names)
+
 	print("SMOKE skill_cd=", player.get("skill_cd"), " slots=", slot_count, " ok=", ok)
 	print("SMOKE keys=", got_skill, " move=", move_codes, " labels=", labels)
 	get_tree().quit(0 if ok else 1)

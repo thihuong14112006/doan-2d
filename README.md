@@ -36,9 +36,9 @@ Chạy bằng dòng lệnh (thay đường dẫn Godot của bạn):
 |---|---|
 | `W` `A` `S` `D` hoặc phím mũi tên | Đi 4 hướng |
 | `Space` hoặc chuột trái | Chém thường (hồi 0.35s) |
-| `1` | **Xoáy Kiếm** — AoE quanh người, 40 sát thương, hồi 4s |
+| `1` | **Quả Cầu Xanh** — bắn cầu năng lượng xanh, xuyên tối đa 4 quái, hồi 4s |
 | `2` | **Lướt Chém** — lướt nhanh bất tử, 30 sát thương, hồi 5s |
-| `3` | **Hỏa Cầu** — bắn đạn lửa, 50 sát thương, hồi 6s |
+| `3` | **Dao Ném** — ném dao bay xoay, 45 sát thương, hồi 5s |
 | `4` | **Hồi Phục** — +40 máu, hồi 15s |
 | `Esc` | Tạm dừng (tiếp tục / lưu game / về menu / thoát) |
 | Bước vào cầu thang | Sang tầng tiếp theo (góc phòng) |
@@ -76,14 +76,15 @@ scenes/
 ├── Monster.tscn         # CharacterBody2D + ảnh tĩnh hoặc AnimatedSprite2D (grunt.tres)
 ├── Boss.tscn            # Quỷ Vương
 ├── Slash.tscn           # vệt chém (cung vẽ bằng code + tia lửa)
-├── Fireball.tscn        # đạn Hỏa Cầu (có vệt lửa)
+├── Orb.tscn             # quả cầu xanh (chiêu 1, bay xuyên quái)
+├── Knife.tscn           # dao ném (chiêu 3, bay xoay)
 ├── EnemyProjectile.tscn # rìu bay của boss
 ├── SkillBar.tscn        # thanh chiêu 4 ô
 ├── PauseMenu.tscn       # menu tạm dừng
 ├── HUD.tscn             # HUD + SkillBar + PauseMenu
 └── Stairs.tscn          # cầu thang đổi màn
 scripts/                 # GameState, Sfx, Music, Player, Monster, Boss, Slash, SlashArc,
-                         # SkillDB, SkillBar, Fireball, EnemyProjectile, HUD, PauseMenu, ...
+                         # SkillDB, SkillBar, Orb, Knife, EnemyProjectile, HUD, PauseMenu, ...
 assets/
 ├── tiny_dungeon/        # Kenney Tiny Dungeon (CC0) — tile 16×16, icon chiêu
 ├── audio/sfx/           # 10 hiệu ứng Kenney (CC0)

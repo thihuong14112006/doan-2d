@@ -14,13 +14,13 @@ extends CharacterBody2D
 @export var hurt_anim_time: float = 0.3
 
 const SLASH_SCENE := preload("res://scenes/Slash.tscn")
-const FIREBALL_SCENE := preload("res://scenes/Fireball.tscn")
+const ORB_SCENE := preload("res://scenes/Orb.tscn")
+const KNIFE_SCENE := preload("res://scenes/Knife.tscn")
 
-const FX_SPIN := "res://assets/store/free_pixel_effects/magic/magic-arcane-48.tres"
+const FX_CAST := "res://assets/store/free_pixel_effects/magic/magic-arcane-32.tres"
 const FX_HEAL := "res://assets/store/free_pixel_effects/magic/magic-holy-32.tres"
 const FX_DASH := "res://assets/store/free_pixel_effects/hit-sparks/hit-spark-white-32.tres"
 ## Hieu ung vong lap (pack Free Pixel Loops, CC0) cho cac chieu.
-const LOOP_SPIN := "res://assets/store/free_pixel_loops/auras/aura-arcane-48.tres"
 const LOOP_HEAL := "res://assets/store/free_pixel_loops/auras/aura-gold-48.tres"
 const LOOP_DASH := "res://assets/store/free_pixel_loops/flames/flame-fire-32.tres"
 
@@ -196,27 +196,25 @@ func _try_skill(slot: int) -> void:
 	skill_cd[slot] = cd
 	GameState.skill_used.emit(slot, cd)
 	match str(data["effect"]):
-		"spin":
-			_skill_spin(data)
+		"orb":
+			_skill_orb(data)
 		"dash":
 			_skill_dash(data)
-		"fireball":
-			_skill_fireball(data)
+		"knife":
+			_skill_knife(data)
 		"heal":
 			_skill_heal(data)
 
 
-func _skill_spin(data: Dictionary) -> void:
-	_lunge = 1.0
-	_lunge_dir = facing
-	var dmg: int = int(data["damage"])
-	for m: Node in get_tree().get_nodes_in_group("monsters"):
-		if m is Node2D and global_position.distance_to((m as Node2D).global_position) <= 52.0:
-			if m.has_method("take_damage"):
-				m.call("take_damage", dmg, global_position)
-	_spawn_fx(FX_SPIN, global_position, 0.0, 1.0)
-	_spawn_loop(LOOP_SPIN, global_position, 1.0, 0.6)
-	Sfx.play("slash")
+## Chieu 1: ban qua cau xanh bay xuyen qua quai.
+func _skill_orb(data: Dictionary) -> void:
+	var orb: Node = ORB_SCENE.instantiate()
+	orb.set("damage", int(data["damage"]))
+	get_parent().add_child(orb)
+	(orb as Node2D).global_position = global_position + facing * 12.0
+	orb.call("launch", facing)
+	_spawn_fx(FX_CAST, global_position + facing * 12.0, 0.0, 0.8)
+	Sfx.play("start")
 
 
 func _skill_dash(data: Dictionary) -> void:
@@ -243,12 +241,15 @@ func _dash_damage_tick() -> void:
 				m.call("take_damage", _dash_damage, global_position)
 
 
-func _skill_fireball(data: Dictionary) -> void:
-	var fb: Node = FIREBALL_SCENE.instantiate()
-	fb.set("damage", int(data["damage"]))
-	fb.set("direction", facing)
-	get_parent().add_child(fb)
-	fb.global_position = global_position + facing * 16.0
+## Chieu 3: nem dao bay xoay toi muc tieu.
+func _skill_knife(data: Dictionary) -> void:
+	_lunge = 1.0
+	_lunge_dir = facing
+	var knife: Node = KNIFE_SCENE.instantiate()
+	knife.set("damage", int(data["damage"]))
+	get_parent().add_child(knife)
+	(knife as Node2D).global_position = global_position + facing * 10.0
+	knife.call("launch", facing)
 	Sfx.play("slash")
 
 
