@@ -1,128 +1,154 @@
-# Game thám hiểm 2D — Godot 4.8 (.NET)
+# Game thám hiểm 2D — Godot 4.8 (GDScript)
 
-Demo game hành động - thám hiểm chơi được: hiệp sĩ đi trong hầm ngục, chém quái, có thanh máu,
-cầu thang xuống tầng hầm sâu hơn, màn hình bắt đầu và âm thanh hiệu ứng.
+Game hành động – thám hiểm 16-bit: hiệp sĩ đi trong hầm ngục, chém quái bằng kiếm và 4 chiêu,
+xuống 3 tầng hầm, hạ Quỷ Vương. Có animation nhân vật, hiệu ứng vòng lặp, nhạc nền, menu tạm dừng
+và lưu/tiếp tục.
 
-![Menu](docs/screenshots/start-menu.png)
-![Chiến đấu](docs/screenshots/combat.png)
+![Menu + hướng dẫn](docs/screenshots/menu_help.png)
+![Thanh chiêu 1 2 3 4](docs/screenshots/skillbar.png)
 
-## Chạy game
+## Yêu cầu
 
-**Bằng editor:** mở Godot 4.8 **.NET/Mono** → Import → chọn `project.godot` → bấm **F5**.
+- **Godot 4.8** trở lên, bản **standard** (`Godot_v4.8-stable_win64.exe`).
+- **Không cần .NET/Mono** — project thuần **GDScript**, không có file C# nào.
+- Không cần cài thêm plugin/gói asset nào: toàn bộ ảnh, âm thanh, nhạc đã nằm trong repo.
 
-**Bằng dòng lệnh:**
+## Tải về và chạy
 
+```bash
+git clone <địa-chỉ-repo> buithanhdat
+cd buithanhdat
 ```
-& "C:\Users\PC\Desktop\Godot_v4.8-stable_mono_win64\Godot_v4.8-stable_mono_win64\Godot_v4.8-stable_mono_win64.exe" --path "<đường-dẫn-tới-thư-mục-này>"
-```
 
-(Đường dẫn trên chỉ là ví dụ — trỏ tới file `Godot_v4.8-stable_mono_win64.exe` trên máy bạn.)
+1. Mở Godot → **Import** → trỏ tới file `project.godot` → **Import & Edit**.
+2. Lần đầu mở, Godot tự import lại ảnh/âm thanh (vài giây, có thanh tiến trình) — chờ xong là được.
+3. Bấm **F5** (Run Project). Scene chính: `scenes/StartMenu.tscn`.
+
+Chạy bằng dòng lệnh (thay đường dẫn Godot của bạn):
+
+```powershell
+<duong-dan-toi-godot>/Godot_v4.8-stable_win64.exe --path "<thu-muc-project>"
+```
 
 ## Điều khiển
 
 | Phím | Tác dụng |
 |---|---|
-| `W` `A` `S` `D` hoặc mũi tên | Đi 4 hướng (đi chéo không nhanh hơn) |
-| `Space` hoặc chuột trái | Chém theo hướng đang quay (hồi chiêu 0.35s) |
-| Bước vào cầu thang | Xuống hầm / lên lại tầng 1 |
+| `W` `A` `S` `D` hoặc phím mũi tên | Đi 4 hướng |
+| `Space` hoặc chuột trái | Chém thường (hồi 0.35s) |
+| `1` | **Xoáy Kiếm** — AoE quanh người, 40 sát thương, hồi 4s |
+| `2` | **Lướt Chém** — lướt nhanh bất tử, 30 sát thương, hồi 5s |
+| `3` | **Hỏa Cầu** — bắn đạn lửa, 50 sát thương, hồi 6s |
+| `4` | **Hồi Phục** — +40 máu, hồi 15s |
+| `Esc` | Tạm dừng (tiếp tục / lưu game / về menu / thoát) |
+| Bước vào cầu thang | Sang tầng tiếp theo (góc phòng) |
 
-## Có gì trong game
+## Nội dung
 
-- **Màn hình bắt đầu**: nút "BẮT ĐẦU CHƠI" (và "Thoát"), bấm bằng chuột hoặc Enter/Space.
-- **2 tầng**: `Tầng 1 — sảnh dungeon` (6 quái) và `Tầng hầm — nơi nhiều quái` (10 quái, tối hơn).
-  Cầu thang đổi tầng có hiệu ứng mờ dần.
-- **5 loại quái** (dùng sprite trong pack Kenney Tiny Dungeon):
+- **3 màn**: `Tầng 1 — sảnh dungeon` → `Tầng 2 — hầm tối` → `Hang ổ Quỷ Vương` (boss cuối).
+  Hạ boss → màn hình **CHIẾN THẮNG**.
+- **Nhân vật có animation** (idle / đi / trúng đòn / chết × 3 hướng) từ pack CC0 Snoblin.
+- **Quái**: bộ xương, ma, slime (ảnh tĩnh + nhún/nghiêng + loé trắng khi trúng đòn, xoay ngã khi chết)
+  và **grunt / grunt_brute** dùng animation đầy đủ.
+- **Boss Quỷ Vương**: đuổi theo, lao tới (có **báo trước 0.3s** để né), ném rìu theo loạt, thanh máu riêng.
+- **Chiến đấu**: vệt chém hình lưỡi liềm vẽ bằng code + tia lửa khi trúng; 4 chiêu có hào quang/vệt lửa.
+- **HUD**: thanh máu, số quái đã hạ, tên tầng, gợi ý, thanh chiêu 4 ô (icon + phím + số giây hồi chiêu).
+- **Nhạc nền + hiệu ứng âm thanh** (CC0), **menu tạm dừng (Esc)**, **lưu / tiếp tục**.
 
-  | Loại | Tile | Máu | Tốc độ | Sát thương khi chạm |
-  |---|---|---|---|---|
-  | slime_green | `tile_0108` | 50 | 30 | 8 |
-  | slime_red | `tile_0115` | 75 | 36 | 10 |
-  | slime_blue | `tile_0116` | 75 | 32 | 10 |
-  | ghost (ma) | `tile_0121` | 60 | 44 | 12 |
-  | skeleton | `tile_0109` | 100 | 24 | 15 |
+## Lưu game
 
-- **Quái biết nghĩ**: đi lang thang quanh chỗ đứng; người chơi lại gần (<95px) thì đuổi theo;
-  chạm vào gây sát thương (0.7s một lần); chết thì biến mất và hồi sinh sau 8 giây.
-- **Chém**: vệt chém hình cung hiện theo hướng quay, sát thương 25, trúng tất cả quái trong vùng.
-  Quái trúng đòn bị nháy trắng và bị đẩy lùi.
-- **Thanh máu theo camera**: HUD cố định trên màn hình (góc trên trái) — thanh máu người chơi
-  100 máu, số quái đã hạ, tên tầng, dòng hướng dẫn. Mỗi con quái có thanh máu nhỏ ngay trên đầu.
-  Hết máu → hiện "BẠN ĐÃ GỤC", hồi sinh sau 2 giây tại chỗ xuất phát.
-- **Âm thanh hiệu ứng**: bước chân, chém (`knifeSlice`), trúng đòn, quái chết, người chơi bị thương,
-  bấm nút, tiếng cầu thang — tất cả từ pack CC0 của Kenney.
+- Tự lưu mỗi khi vào màn mới (máu, số quái, màn hiện tại) + nút **Lưu game** trong menu tạm dừng.
+- File lưu: `user://save.json` → trên Windows là
+  `%APPDATA%\Godot\app_userdata\do-an\save.json`.
+- Menu chính hiện nút **Tiếp tục** khi có file lưu; **Bắt đầu chơi** sẽ xoá file lưu cũ.
 
 ## Cấu trúc
 
 ```
-project.godot          # scene chính (StartMenu), autoload, input WASD/mũi tên + attack
+project.godot            # main scene = StartMenu, autoload GameState/Sfx/Music, input WASD + 1 2 3 4
 scenes/
-├── StartMenu.tscn     # màn hình bắt đầu
-├── Main.tscn          # Tầng 1: nền, 4 tường, 6 quái, cầu thang xuống, player, camera, HUD
-├── Level2.tscn        # Tầng hầm: nền tối, 10 quái, cầu thang lên, player, camera, HUD
-├── Player.tscn        # CharacterBody2D + Sprite2D 16x16 + collision 10x8 ở chân
-├── Monster.tscn       # CharacterBody2D + sprite đổi theo loại + thanh máu
-├── Slash.tscn         # Area2D vệt chém (hitbox hình tròn 13px cách 22px về phía trước)
-├── Stairs.tscn        # Area2D cầu thang (đổi scene khi người chơi bước vào)
-└── HUD.tscn           # CanvasLayer: thanh máu, tên tầng, hướng dẫn, màn hình game over
-scripts/
-├── GameState.gd       # autoload: máu người chơi, số quái đã hạ, chuyển scene + fade
-├── Sfx.gd             # autoload: pool 12 AudioStreamPlayer, Sfx.play("slash")...
-├── Player.gd          # di chuyển, chém, bất tử 0.8s sau khi trúng đòn, chết/hồi sinh
-├── Monster.gd         # AI lang thang/đuổi theo, gây sát thương, chết/hồi sinh
-├── Slash.gd           # vệt chém + gây sát thương
-├── Stairs.gd          # cầu thang xuống/lên
-├── HealthBar.gd       # thanh máu vẽ bằng code (dùng cho cả HUD và quái)
-├── HUD.gd             # HUD theo camera
-└── StartMenu.gd       # nút bắt đầu
+├── StartMenu.tscn       # menu: Tiếp tục / Bắt đầu / Hướng dẫn chơi / Thoát
+├── Main.tscn            # Tầng 1
+├── Level2.tscn          # Tầng 2
+├── Level3.tscn          # Hang Quỷ Vương (boss + màn thắng)
+├── Victory.tscn         # màn hình CHIẾN THẮNG
+├── Player.tscn          # CharacterBody2D + AnimatedSprite2D (hero.tres)
+├── Monster.tscn         # CharacterBody2D + ảnh tĩnh hoặc AnimatedSprite2D (grunt.tres)
+├── Boss.tscn            # Quỷ Vương
+├── Slash.tscn           # vệt chém (cung vẽ bằng code + tia lửa)
+├── Fireball.tscn        # đạn Hỏa Cầu (có vệt lửa)
+├── EnemyProjectile.tscn # rìu bay của boss
+├── SkillBar.tscn        # thanh chiêu 4 ô
+├── PauseMenu.tscn       # menu tạm dừng
+├── HUD.tscn             # HUD + SkillBar + PauseMenu
+└── Stairs.tscn          # cầu thang đổi màn
+scripts/                 # GameState, Sfx, Music, Player, Monster, Boss, Slash, SlashArc,
+                         # SkillDB, SkillBar, Fireball, EnemyProjectile, HUD, PauseMenu, ...
 assets/
-├── tiny_dungeon/      # Kenney Tiny Dungeon (CC0) - 132 tile 16x16
-├── audio/sfx/         # 10 file âm thanh Kenney (CC0)
-└── generated/         # ảnh sinh từ tile: map_room.png, map_cellar.png, stairs_*.png, slash.png
-docs/screenshots/      # ảnh chụp khi kiểm thử
+├── tiny_dungeon/        # Kenney Tiny Dungeon (CC0) — tile 16×16, icon chiêu
+├── audio/sfx/           # 10 hiệu ứng Kenney (CC0)
+├── audio/music/         # dungeon.ogg, boss.ogg (CC0, Super 16-Bit Sounds)
+├── generated/           # ảnh map/cầu thang ghép sẵn từ tile
+├── store/               # asset tải từ Godot Asset Store (đều CC0, xem CREDITS.md)
+│   ├── snoblin_topdown/       # sheet nhân vật + anim/hero.tres, grunt.tres
+│   ├── free_pixel_effects/    # VFX 1 lần: hit spark, nổ, phép
+│   └── free_pixel_loops/      # VFX vòng lặp: hào quang, lửa
+├── ui/skills/           # icon 4 chiêu
+└── CREDITS.md           # nguồn + giấy phép từng pack
+tools/                   # script test tự động (không cần cho game)
+docs/screenshots/        # ảnh chụp khi kiểm thử
+plans/                   # kế hoạch làm việc
 ```
 
 ## Asset & bản quyền
 
-- **Kenney Tiny Dungeon** (CC0) — https://kenney.nl/assets/tiny-dungeon
-- **Kenney RPG Audio / Interface Sounds / Impact Sounds** (CC0) — https://kenney.nl/assets
-- CC0 nghĩa là miễn phí cả cho mục đích thương mại, không cần ghi nguồn (nhưng nên ghi).
+Tất cả asset đều **CC0 1.0** (dùng tự do, kể cả thương mại). Chi tiết + link nguồn: **`assets/CREDITS.md`**.
 
-Các ảnh trong `assets/generated/` do tôi sinh ra từ chính các tile của pack (sàn đá `tile_0018`,
-tường gạch `tile_0012`) bằng cách ghép ảnh, nên chỉ dùng asset của Kenney.
+| Pack | Tác giả | Dùng cho |
+|---|---|---|
+| Tiny Dungeon | Kenney | tile, icon chiêu |
+| RPG/Interface/Impact Audio | Kenney | hiệu ứng âm thanh |
+| Top-Down Prototype Character | Snoblin | animation nhân vật/quái |
+| Free Pixel Effects | cs5475 | VFX chém/nổ/phép |
+| Free Pixel Loops | cs5475 | hào quang, lửa cho chiêu |
+| Super 16-Bit Sounds | Dylann Taylor | nhạc nền |
+
+## Test tự động (không bắt buộc)
+
+```powershell
+<godot> --headless --path . res://tools/validate_project.tscn   # kiểm tra thiếu file / scene lỗi
+<godot> --headless --path . res://tools/smoke_test.tscn         # chiêu 1 2 3 4 + bàn phím + thanh chiêu
+<godot> --headless --path . res://tools/smoke_anim.tscn         # animation nhân vật + vệt chém
+<godot> --headless --path . res://tools/smoke_boss.tscn         # hạ boss → thắng
+<godot> --headless --path . res://tools/smoke_menu.tscn         # menu + bảng hướng dẫn
+<godot> --headless --path . res://tools/smoke_phase6.tscn       # pause, nhạc, lưu/tải, quái animation
+```
+
+Mỗi test in `... ok=true` và trả mã thoát 0 khi đạt.
+
+## Công cụ dev (không cần thiết để chơi)
+
+Repo có kèm `addons/godot_mcp/` — plugin editor **MCP** dùng để AI đọc/sửa scene lúc phát triển,
+và autoload `MCPRuntimeProbe` (chỉ hoạt động khi chạy từ editor ở chế độ debug, **không ảnh hưởng
+game** và tự tắt trong bản export).
+
+Nếu không dùng, có thể gỡ sạch mà game vẫn chạy y hệt:
+
+1. **Project → Project Settings → Plugins** → tắt `godot_mcp`.
+2. **Project Settings → Globals/Autoload** → xoá `MCPRuntimeProbe`.
+3. Xoá thư mục `addons/godot_mcp` (và `tools/` nếu không cần test).
 
 ## Ghi chú kỹ thuật
 
-- Cửa sổ 1152x648, map 960x640 (60x40 ô 16px), camera zoom **4x**, giới hạn camera 0..960 / 0..640.
-- Nền map là **ảnh ghép sẵn** (không dùng `texture_repeat`) vì renderer **GL Compatibility**
-  lặp texture không ổn định — cách này chạy chắc chắn trên mọi máy.
-- `rendering/textures/canvas_textures/default_texture_filter = 0` (Nearest) + `texture_filter = 1`
-  trên sprite để pixel sắc nét ở 4x.
-- Va chạm: tường là `StaticBody2D`; quái và người chơi là `CharacterBody2D` (motion_mode Floating).
-  Quái nằm trong group `monsters`, người chơi trong group `player` (vệt chém chỉ gây sát thương cho
-  group `monsters`).
-- Vị trí xuất hiện sau khi đổi tầng lấy từ các `Marker2D` trong node `Spawns` (`SpawnStart`,
-  `SpawnStairsUp`, `SpawnStairsDown`) qua `GameState.next_spawn`.
-
-## Đã kiểm thử (chạy thật, không phải chỉ đọc code)
-
-Chạy tự động toàn bộ luồng menu → bấm nút → chơi → chém → xuống hầm, kết quả:
-
-| Kiểm tra | Kết quả |
-|---|---|
-| Bấm nút "BẮT ĐẦU CHƠI" | chuyển sang `Main` ✓ |
-| Di chuyển phải / lên 0.5s | 480 → 531.7 (dx=51.7), 320 → 268.3 (dy=-51.7) ✓ |
-| Chém 1 nhát vào slime | 50 → 25 máu ✓ |
-| Chém nhát thứ 2 | slime chết, ẩn sprite, `kills` 0 → 1 ✓ |
-| Quái chạm người chơi | máu 100 → 92 ✓ |
-| HUD | "MÁU 92 / 100", "Đã hạ được: 1 quái" ✓ |
-| Bước vào cầu thang | chuyển sang `Level2`, xuất hiện đúng marker (146,146) ✓ |
-| Quái trong hầm | 10 con; chém bộ xương: 100 → 75 máu ✓ |
-| Ma (Ghost) | tự di chuyển khi lang thang ✓ |
-| Âm thanh | 8 loại, 10 file nạp thành công, pool 12 player ✓ |
-| Log khi chạy | không có error/warning ✓ |
+- Cửa sổ mặc định 1152×648, map 960×640 (60×40 ô 16px), camera zoom **4x** ở màn thường.
+- Renderer **GL Compatibility**, `default_texture_filter = Nearest` để pixel sắc nét khi zoom.
+- Nền map là **ảnh ghép sẵn** (`assets/generated/`) thay vì `texture_repeat` cho ổn định trên mọi máy.
+- Va chạm: tường `StaticBody2D`; người chơi/quái `CharacterBody2D` (Floating); group `player`/`monsters`.
+- Vị trí xuất hiện lấy từ `Marker2D` trong node `Spawns` qua `GameState.next_spawn`.
 
 ## Hạn chế đã biết
 
-- Nhân vật và quái chỉ có **1 frame tĩnh** (pack Kenney Tiny Dungeon không có animation 4 hướng),
-  nên chỉ lật ngang khi đi trái/phải và nhún nhẹ khi bước — chưa có animation chạy/chém thật.
-- Map là ảnh tĩnh, chưa dùng `TileMapLayer` nên sửa map phải sinh lại ảnh trong `assets/generated/`.
+- Map là ảnh tĩnh (chưa dùng `TileMapLayer`) nên sửa map phải sinh lại ảnh trong `assets/generated/`.
+- Quái bộ xương/ma/slime dùng ảnh tĩnh (chỉ nhún/nghiêng + hiệu ứng trúng đòn/chết), chưa có
+  animation đi 4 hướng như nhân vật.
+- Chưa có `export_presets.cfg`: muốn xuất `.exe` thì mở **Project → Export** và thêm preset Windows Desktop.

@@ -27,10 +27,6 @@ MCPRuntimeProbe="*res://addons/godot_mcp/mcp_runtime_probe.gd"
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
-[dotnet]
-
-project/assembly_name="do-an"
-
 [editor_plugins]
 
 enabled=PackedStringArray("res://addons/godot_mcp/plugin.cfg")

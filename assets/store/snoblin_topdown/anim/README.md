@@ -35,7 +35,7 @@ Mỗi file có 12 animation: `idle_down`, `idle_side`, `idle_up`, `walk_*`, `hur
 ## Sinh lại
 
 ```powershell
-D:\Godot_v4.8-stable_win64.exe --headless --path . res://tools/build_char_anim.tscn
+<duong-dan-toi-godot>/Godot_v4.8-stable_win64.exe --headless --path . res://tools/build_char_anim.tscn
 ```
 
 Script `tools/build_char_anim.gd` sẽ in báo cáo bố cục (số khung, độ lệch đối xứng) rồi ghi đè
