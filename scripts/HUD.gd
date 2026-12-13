@@ -3,7 +3,7 @@ extends CanvasLayer
 ## so quai da ha, ten tang, huong dan, man hinh "game over".
 
 @export var level_title: String = "Tầng 1"
-@export var hint_text: String = "WASD/mũi tên: đi  ·  Space/chuột trái: chém"
+@export var hint_text: String = "WASD/mũi tên: đi  ·  Space/chuột trái: chém  ·  1 2 3 4: chiêu"
 
 @onready var bar: Node2D = $Root/HpBar
 @onready var hp_label: Label = $Root/HpLabel

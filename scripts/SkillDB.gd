@@ -6,7 +6,7 @@ const SKILLS: Array[Dictionary] = [
 	{
 		"id": "spin",
 		"name": "Xoáy Kiếm",
-		"key": "Q",
+		"key": "1",
 		"icon": "res://assets/ui/skills/skill_1.png",
 		"cooldown": 4.0,
 		"damage": 40,
@@ -16,7 +16,7 @@ const SKILLS: Array[Dictionary] = [
 	{
 		"id": "dash",
 		"name": "Lướt Chém",
-		"key": "W",
+		"key": "2",
 		"icon": "res://assets/ui/skills/skill_2.png",
 		"cooldown": 5.0,
 		"damage": 30,
@@ -26,7 +26,7 @@ const SKILLS: Array[Dictionary] = [
 	{
 		"id": "fireball",
 		"name": "Hỏa Cầu",
-		"key": "E",
+		"key": "3",
 		"icon": "res://assets/ui/skills/skill_3.png",
 		"cooldown": 6.0,
 		"damage": 50,
@@ -36,7 +36,7 @@ const SKILLS: Array[Dictionary] = [
 	{
 		"id": "heal",
 		"name": "Hồi Phục",
-		"key": "R",
+		"key": "4",
 		"icon": "res://assets/ui/skills/skill_4.png",
 		"cooldown": 15.0,
 		"damage": 0,

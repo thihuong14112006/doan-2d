@@ -34,5 +34,43 @@ func _ready() -> void:
 		ok = false
 		print("SMOKE_FAIL skillbar slots=", slot_count)
 
+	# Nhan phim trong tung o phai la 1 2 3 4.
+	var key_texts: Array[String] = []
+	for cell in skillbar.get_node("Slots").get_children():
+		for child in cell.get_children():
+			if child is Label and (child as Label).text != "":
+				key_texts.append((child as Label).text)
+	print("SMOKE skillbar labels=", key_texts)
+	for want: String in ["1", "2", "3", "4"]:
+		if not key_texts.has(want):
+			ok = false
+			print("SMOKE_FAIL missing skillbar label ", want)
+
+	# Ban phim: chieu = 1 2 3 4, di chuyen phai co W A S D.
+	var want_skill: Array[int] = [49, 50, 51, 52]
+	var got_skill: Array[int] = []
+	for i: int in 4:
+		var evs: Array[InputEvent] = InputMap.action_get_events("skill_%d" % (i + 1))
+		var code: int = (evs[0] as InputEventKey).physical_keycode
+		got_skill.append(code)
+		if code != want_skill[i]:
+			ok = false
+			print("SMOKE_FAIL skill_", i + 1, " key=", code)
+	var move_codes: Array[int] = []
+	for action in ["move_up", "move_left", "move_down", "move_right"]:
+		for ev in InputMap.action_get_events(action):
+			move_codes.append((ev as InputEventKey).physical_keycode)
+	for need: int in [87, 65, 83, 68]:
+		if not move_codes.has(need):
+			ok = false
+			print("SMOKE_FAIL missing move key ", need)
+	var labels: Array[String] = []
+	for s in SkillDB.SKILLS:
+		labels.append(str(s["key"]))
+	if labels != ["1", "2", "3", "4"]:
+		ok = false
+		print("SMOKE_FAIL skill labels ", labels)
+
 	print("SMOKE skill_cd=", player.get("skill_cd"), " slots=", slot_count, " ok=", ok)
+	print("SMOKE keys=", got_skill, " move=", move_codes, " labels=", labels)
 	get_tree().quit(0 if ok else 1)

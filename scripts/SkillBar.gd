@@ -1,5 +1,5 @@
 extends Control
-## Thanh chieu thuc 4 o (QWER) o goc duoi-phai HUD.
+## Thanh chieu thuc 4 o (phim 1 2 3 4) o goc duoi-phai HUD.
 ## Tao 4 slot tu SkillDB, hien icon + phim + hoi chieu.
 
 @onready var slots_box: HBoxContainer = $Slots
@@ -54,14 +54,20 @@ func _make_slot(index: int) -> Control:
 
 	var key_label := Label.new()
 	key_label.text = str(data["key"])
-	key_label.add_theme_font_size_override("font_size", 13)
-	key_label.position = Vector2(4, 38)
+	key_label.add_theme_font_size_override("font_size", 16)
+	key_label.add_theme_color_override("font_color", Color(1, 0.92, 0.62, 1))
+	key_label.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
+	key_label.add_theme_constant_override("outline_size", 5)
+	key_label.position = Vector2(5, 1)
 	key_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	cell.add_child(key_label)
 
 	var cd_label := Label.new()
 	cd_label.text = ""
-	cd_label.add_theme_font_size_override("font_size", 20)
+	cd_label.add_theme_font_size_override("font_size", 22)
+	cd_label.add_theme_color_override("font_color", Color(1, 1, 1, 1))
+	cd_label.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
+	cd_label.add_theme_constant_override("outline_size", 5)
 	cd_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	cd_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	cd_label.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
