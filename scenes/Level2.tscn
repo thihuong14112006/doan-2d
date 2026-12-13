@@ -132,4 +132,3 @@ limit_bottom = 640
 
 [node name="HUD" parent="." instance=ExtResource("5_hud")]
 level_title = "Tầng hầm — nơi nhiều quái"
-hint_text = "Cẩn thận: bộ xương và ma đuổi nhanh  ·  1 2 3 4: chiêu  ·  Cầu thang góc dưới-phải để xuống hang Quỷ Vương  ·  trên-trái để lên lại"

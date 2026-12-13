@@ -107,4 +107,3 @@ limit_bottom = 640
 
 [node name="HUD" parent="." instance=ExtResource("5_hud")]
 level_title = "Tầng 1 — sảnh dungeon"
-hint_text = "WASD/mũi tên: đi  ·  Space/chuột trái: chém  ·  1 2 3 4: chiêu  ·  Cầu thang góc dưới-phải để xuống hầm"

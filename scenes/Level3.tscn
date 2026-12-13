@@ -96,7 +96,6 @@ limit_bottom = 640
 
 [node name="HUD" parent="." instance=ExtResource("5_hud")]
 level_title = "Tầng cuối — hang ổ Quỷ Vương"
-hint_text = "Hạ gục Quỷ Vương!  ·  1 2 3 4: chiêu  ·  Né đòn lao và rìu bay của nó  ·  Cầu thang góc trên-trái để lùi"
 music_track = "boss"
 
 [node name="Victory" parent="." instance=ExtResource("7_victory")]

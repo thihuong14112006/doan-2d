@@ -3,7 +3,8 @@ extends CanvasLayer
 ## so quai da ha, ten tang, huong dan, man hinh "game over".
 
 @export var level_title: String = "Tầng 1"
-@export var hint_text: String = "WASD/mũi tên: đi  ·  Space/chuột trái: chém  ·  1 2 3 4: chiêu"
+## Dòng credit ở dưới thanh máu.
+@export var credit_text: String = "Game làm bởi Bùi Thành Đạt"
 ## Ban nhac nen cua man: "dungeon" (hang thuong) hoac "boss" (man cuoi).
 @export var music_track: String = "dungeon"
 
@@ -11,7 +12,7 @@ extends CanvasLayer
 @onready var hp_label: Label = $Root/HpLabel
 @onready var kills_label: Label = $Root/KillsLabel
 @onready var title_label: Label = $Root/TitleLabel
-@onready var hint_label: Label = $Root/HintLabel
+@onready var credit_label: Label = $Root/CreditLabel
 @onready var game_over: Control = $Root/GameOver
 
 
@@ -19,7 +20,7 @@ func _ready() -> void:
 	GameState.hp_changed.connect(_on_hp_changed)
 	GameState.kills_changed.connect(_on_kills_changed)
 	title_label.text = level_title
-	hint_label.text = hint_text
+	credit_label.text = credit_text
 	game_over.visible = false
 	_on_hp_changed(GameState.player_hp, GameState.max_hp)
 	_on_kills_changed(GameState.kills)

@@ -65,6 +65,14 @@ func _ready() -> void:
 	var pause_root: Control = pause.get_node("Root")
 	if pause_root.visible:
 		_fail("menu tam dung phai an luc dau")
+
+	# Dong credit duoi thanh mau + khong con nhan huong dan WASD.
+	var credit: Label = main.get_node("HUD/Root/CreditLabel")
+	print("SMOKE_P6 credit=", credit.text)
+	if credit.text != "Game làm bởi Bùi Thành Đạt":
+		_fail("dong credit sai: " + credit.text)
+	if main.get_node("HUD/Root").has_node("HintLabel"):
+		_fail("van con nhan huong dan HintLabel")
 	pause.call("_unhandled_input", _esc())
 	await get_tree().process_frame
 	if not pause_root.visible or not get_tree().paused:
