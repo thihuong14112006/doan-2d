@@ -53,6 +53,9 @@ position = Vector2(480, 320)
 [node name="SpawnStairsDown" type="Marker2D" parent="Spawns"]
 position = Vector2(146, 146)
 
+[node name="SpawnStairsUp" type="Marker2D" parent="Spawns"]
+position = Vector2(846, 528)
+
 [node name="Monsters" type="Node2D" parent="."]
 
 [node name="Skeleton1" parent="Monsters" instance=ExtResource("3_monster")]
@@ -95,6 +98,12 @@ monster_type = "slime_red"
 position = Vector2(460, 560)
 monster_type = "slime_green"
 
+[node name="StairsDown" parent="." instance=ExtResource("4_stairs")]
+position = Vector2(876, 556)
+target_scene = "res://scenes/Level3.tscn"
+spawn_name = "SpawnStairsDown"
+goes_down = true
+
 [node name="StairsUp" parent="." instance=ExtResource("4_stairs")]
 position = Vector2(96, 96)
 target_scene = "res://scenes/Main.tscn"
@@ -115,4 +124,4 @@ limit_bottom = 640
 
 [node name="HUD" parent="." instance=ExtResource("5_hud")]
 level_title = "Tầng hầm — nơi nhiều quái"
-hint_text = "Cẩn thận: bộ xương và ma đuổi nhanh  ·  Cầu thang góc trên-trái để lên lại"
+hint_text = "Cẩn thận: bộ xương và ma đuổi nhanh  ·  Cầu thang góc dưới-phải để xuống hang Quỷ Vương  ·  trên-trái để lên lại"

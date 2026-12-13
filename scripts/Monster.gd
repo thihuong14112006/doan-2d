@@ -130,6 +130,7 @@ func take_damage(amount: int, from_position: Vector2 = Vector2.INF) -> void:
 	_flash = 0.14
 	sprite.modulate = Color(2.4, 2.4, 2.4)
 	Sfx.play("hit")
+	_spawn_hit_fx()
 	if from_position.is_finite():
 		move_and_collide((global_position - from_position).normalized() * 5.0)
 	if _hp <= 0:
@@ -158,3 +159,13 @@ func _respawn() -> void:
 	bar.call("set_health", _hp, _max_hp)
 	set_collision_layer_value(1, true)
 	set_collision_mask_value(1, true)
+
+
+func _spawn_hit_fx() -> void:
+	var fx := AnimatedSprite2D.new()
+	fx.sprite_frames = load("res://assets/store/free_pixel_effects/hit-sparks/hit-spark-32-a.tres")
+	get_parent().add_child(fx)
+	fx.global_position = global_position + Vector2(0, -6)
+	fx.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	fx.play()
+	fx.animation_finished.connect(fx.queue_free)

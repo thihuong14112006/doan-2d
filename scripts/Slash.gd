@@ -11,6 +11,8 @@ func _ready() -> void:
 	# Anh vet chem huong len (-Y), xoay theo huong chem.
 	rotation = direction.angle() + PI * 0.5
 	sprite.scale = Vector2(0.8, 0.8)
+	if has_node("Fx"):
+		$Fx.play()
 
 	var tween := create_tween().set_parallel(true)
 	tween.tween_property(sprite, "scale", Vector2(1.4, 1.4), 0.22)

@@ -1,6 +1,18 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://scripts/StartMenu.gd" id="1_menu"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_help"]
+bg_color = Color(0.117647, 0.137255, 0.203922, 0.98)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 0.843137, 0.301961, 0.9)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
 
 [node name="StartMenu" type="Control"]
 layout_mode = 1
@@ -32,32 +44,16 @@ text = "THÁM HIỂM 2D"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Subtitle" type="Label" parent="."]
-layout_mode = 1
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -470.0
-offset_top = 200.0
-offset_right = 470.0
-offset_bottom = 300.0
-grow_horizontal = 2
-theme_override_font_sizes/font_size = 20
-text = "Bạn là hiệp sĩ lạc trong hầm ngục đầy quái.
-WASD / mũi tên để đi  ·  Space hoặc chuột trái để chém
-Tìm cầu thang ở góc phòng để xuống tầng hầm."
-horizontal_alignment = 1
-vertical_alignment = 1
-
 [node name="Panel" type="VBoxContainer" parent="."]
 layout_mode = 1
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -160.0
-offset_top = 350.0
+offset_top = 300.0
 offset_right = 160.0
-offset_bottom = 500.0
+offset_bottom = 530.0
 grow_horizontal = 2
-theme_override_constants/separation = 22
+theme_override_constants/separation = 18
 
 [node name="StartButton" type="Button" parent="Panel"]
 custom_minimum_size = Vector2(320, 64)
@@ -65,8 +61,99 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 26
 text = "▶  BẮT ĐẦU CHƠI"
 
+[node name="HelpButton" type="Button" parent="Panel"]
+custom_minimum_size = Vector2(320, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Hướng dẫn chơi"
+
 [node name="QuitButton" type="Button" parent="Panel"]
 custom_minimum_size = Vector2(320, 50)
 layout_mode = 2
 theme_override_font_sizes/font_size = 20
 text = "Thoát"
+
+[node name="Help" type="Control" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="Help"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0352941, 0.0392157, 0.0705882, 0.92)
+
+[node name="Box" type="PanelContainer" parent="Help"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -410.0
+offset_top = -300.0
+offset_right = 410.0
+offset_bottom = 300.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_help")
+
+[node name="Margin" type="MarginContainer" parent="Help/Box"]
+layout_mode = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 22
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 20
+
+[node name="VBox" type="VBoxContainer" parent="Help/Box/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Heading" type="Label" parent="Help/Box/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.843137, 0.301961, 1)
+theme_override_font_sizes/font_size = 34
+text = "HƯỚNG DẪN CHƠI"
+horizontal_alignment = 1
+
+[node name="Divider" type="HSeparator" parent="Help/Box/Margin/VBox"]
+layout_mode = 2
+
+[node name="Body" type="Label" parent="Help/Box/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 16
+theme_override_constants/line_spacing = 3
+text = "CÂU CHUYỆN
+    Bạn là hiệp sĩ lạc trong hầm ngục đầy quái. Hãy tìm đường xuống
+    tận hang ổ Quỷ Vương để thoát khỏi nơi này.
+
+DI CHUYỂN
+    A / S / D  hoặc  phím mũi tên      (phím W đã dành cho chiêu)
+
+TẤN CÔNG VÀ CHIÊU
+    Space hoặc chuột trái  →  chém thường
+    Q – Xoáy Kiếm (4s)  :  xoáy gây sát thương quanh người
+    W – Lướt Chém (5s)  :  lướt nhanh, bất tử, gây sát thương
+    E – Hỏa Cầu (6s)    :  bắn cầu lửa về phía trước
+    R – Hồi Phục (15s)  :  hồi 40 máu
+
+QUA MÀN
+    Bước vào cầu thang ở góc phòng để sang tầng kế tiếp.
+    Tầng 1  →  Tầng 2  →  Hang ổ Quỷ Vương (boss cuối).
+    Hạ Quỷ Vương để dành CHIẾN THẮNG."
+
+[node name="CloseButton" type="Button" parent="Help/Box/Margin/VBox"]
+custom_minimum_size = Vector2(220, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 20
+text = "Đóng  (Esc)"

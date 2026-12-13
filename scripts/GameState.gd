@@ -4,13 +4,21 @@ extends Node
 
 signal hp_changed(hp: int, max_hp: int)
 signal kills_changed(kills: int)
+## Phat khi nguoi choi dung chieu (SkillBar hien hoi chieu).
+signal skill_used(slot: int, duration: float)
+## Phat khi hoi sinh / doi man: reset hien thi hoi chieu.
+signal skills_reset
+## Phat khi ha duoc boss (man cuoi).
+signal victory
 
 const MAIN_SCENE: String = "res://scenes/Main.tscn"
 const START_SCENE: String = "res://scenes/StartMenu.tscn"
+const LEVEL3_SCENE: String = "res://scenes/Level3.tscn"
 
 var max_hp: int = 100
 var player_hp: int = 100
 var kills: int = 0
+var won: bool = false
 ## Ten Marker2D trong scene moi, dung de dat nguoi choi vao dung cho.
 var next_spawn: String = ""
 
@@ -19,6 +27,8 @@ var _busy: bool = false
 
 
 func _ready() -> void:
+	# Van chay khi game bi pause (dung cho hieu ung fade).
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	var layer := CanvasLayer.new()
 	layer.layer = 100
 	add_child(layer)
@@ -32,6 +42,7 @@ func _ready() -> void:
 func reset_run() -> void:
 	player_hp = max_hp
 	kills = 0
+	won = false
 	next_spawn = ""
 	hp_changed.emit(player_hp, max_hp)
 	kills_changed.emit(kills)
@@ -48,9 +59,22 @@ func damage_player(amount: int) -> void:
 	set_hp(player_hp - amount)
 
 
+func heal(amount: int) -> void:
+	if player_hp <= 0:
+		return
+	set_hp(player_hp + amount)
+
+
 func register_kill() -> void:
 	kills += 1
 	kills_changed.emit(kills)
+
+
+func trigger_victory() -> void:
+	if won:
+		return
+	won = true
+	victory.emit()
 
 
 func go_to_scene(path: String, spawn_name: String = "") -> void:

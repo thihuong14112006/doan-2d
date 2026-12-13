@@ -1,0 +1,14 @@
+# Credits / Giấy phép tài nguyên
+
+Các tài nguyên tải về được lưu trong `assets/store/`. Tất cả đều là **CC0 1.0 Universal** (dùng tự do, kể cả thương mại, không bắt buộc ghi nguồn — nhưng ghi để minh bạch).
+
+| Pack | Tác giả | Giấy phép | Nguồn (Godot Asset Store) | Dùng cho |
+|---|---|---|---|---|
+| Top-Down Prototype Character | Snoblin | CC0 1.0 | https://store.godotengine.org/asset/snoblin/top-down-prototype-character/ | Sprite nhân vật top-down (lưu sẵn trong `assets/store/snoblin_topdown/`) |
+| Free Pixel Effects | cs5475 | CC0 1.0 | https://store.godotengine.org/asset/cs5475/free-pixel-effects/ | VFX: hit spark, chém, nổ, phép (fire/holy/arcane) |
+
+## Ghi chú
+- `assets/store/free_pixel_effects/` giữ nguyên cấu trúc gốc (`.png` + `.json` + `.tres` SpriteFrames). Đường dẫn texture trong `.tres` đã đổi sang `res://...` tuyệt đối để nạp ổn định.
+- `assets/store/snoblin_topdown/` giữ `License.txt` gốc.
+- Icon 4 chiêu (`assets/ui/skills/skill_1..4.png`) lấy từ pack **Kenney Tiny Dungeon** (CC0) đã có sẵn trong dự án.
+- Nhân vật/quái/nền/âm thanh còn lại: Kenney Tiny Dungeon + Kenney Audio (CC0).

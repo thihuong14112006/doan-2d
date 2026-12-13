@@ -1,7 +1,8 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://scripts/Slash.gd" id="1_slash"]
 [ext_resource type="Texture2D" path="res://assets/generated/slash.png" id="2_tex"]
+[ext_resource type="SpriteFrames" path="res://assets/store/free_pixel_effects/hit-sparks/hit-spark-white-32.tres" id="3_fx"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_hit"]
 radius = 13.0
@@ -14,6 +15,11 @@ script = ExtResource("1_slash")
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("2_tex")
 texture_filter = 1
+
+[node name="Fx" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+sprite_frames = ExtResource("3_fx")
+scale = Vector2(0.7, 0.7)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0, -12)
