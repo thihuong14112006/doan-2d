@@ -1,0 +1,7 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# Cau hinh ca nhan, co chua token/API key - khong dua len git
+opencode.json
+.ai-game-dev/

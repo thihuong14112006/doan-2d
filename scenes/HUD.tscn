@@ -1,0 +1,88 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/HUD.gd" id="1_hud"]
+[ext_resource type="Script" path="res://scripts/HealthBar.gd" id="2_bar"]
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("1_hud")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TitleLabel" type="Label" parent="Root"]
+offset_left = 26.0
+offset_top = 10.0
+offset_right = 560.0
+offset_bottom = 42.0
+theme_override_font_sizes/font_size = 22
+text = "Tầng 1"
+
+[node name="HpBar" type="Node2D" parent="Root"]
+position = Vector2(36, 60)
+script = ExtResource("2_bar")
+max_value = 100
+value = 100
+size_px = Vector2(220, 22)
+centered = false
+
+[node name="HpLabel" type="Label" parent="Root"]
+offset_left = 46.0
+offset_top = 48.0
+offset_right = 400.0
+offset_bottom = 74.0
+theme_override_font_sizes/font_size = 18
+text = "MÁU  100 / 100"
+
+[node name="KillsLabel" type="Label" parent="Root"]
+offset_left = 26.0
+offset_top = 92.0
+offset_right = 560.0
+offset_bottom = 118.0
+theme_override_font_sizes/font_size = 18
+text = "Đã hạ được: 0 quái"
+
+[node name="HintLabel" type="Label" parent="Root"]
+offset_left = 26.0
+offset_top = 122.0
+offset_right = 1000.0
+offset_bottom = 148.0
+theme_override_font_sizes/font_size = 16
+text = "WASD/mũi tên: đi  ·  Space/chuột trái: chém"
+
+[node name="GameOver" type="Control" parent="Root"]
+visible = false
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="Root/GameOver"]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.06, 0.06, 0.1, 0.62)
+
+[node name="Message" type="Label" parent="Root/GameOver"]
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -320.0
+offset_top = -50.0
+offset_right = 320.0
+offset_bottom = 50.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 34
+text = "BẠN ĐÃ GỤC\nHồi sinh sau 2 giây..."
+horizontal_alignment = 1
+vertical_alignment = 1
